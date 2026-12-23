@@ -23,12 +23,12 @@ static float sceneTime = 0.0;
 void pickScene()
 {
     float total = 0.0;
-    for (int i = 0; i < SCENES; i++)
+    [loop] for (int i = 0; i < SCENES; i++)
         total += LASTS[i] + GAP;
     float left = fmod(time, total);
     scene = -1;
     sceneTime = 0.0;
-    for (int j = 0; j < SCENES; j++)
+    [loop] for (int j = 0; j < SCENES; j++)
     {
         float span = LASTS[j] + GAP;
         if (left >= 0.0 && left < span && left < LASTS[j])
@@ -425,7 +425,7 @@ float4 meteorAct(float2 p, float2 res, float t)
 {
     float3 col = float3(0, 0, 0);
     float2 dir = normalize(float2(-0.75, 0.66));
-    for (int i = 0; i < 10; i++)
+    [loop] for (int i = 0; i < 10; i++)
     {
         float2 r = hash2(float2(i, 7.3));
         float life = (t - r.x * 14.0) / 1.7;
@@ -515,7 +515,7 @@ float4 carrier(float4 c, float2 q)
     float prow = max(max(q.y - lower, upper - q.y), max(40.0 - q.x, q.x - 68.0));
     c = over(c, metal(q, 0.50), fill(prow));
     // Cargo pods slung under the spine.
-    for (int i = 0; i < 8; i++)
+    [loop] for (int i = 0; i < 8; i++)
     {
         float2 pod = q - float2(-33.0 + i * 9.4, 6.0);
         c = over(c, metal(pod, 0.30), fill(box(pod, float2(4.2, 5.5), 1.0)));
@@ -533,7 +533,7 @@ float4 battleship(float4 c, float2 q)
 {
     c = exhaust(c, q, -50.0, -5.0, 40.0);
     c = exhaust(c, q, -50.0, 5.0, 40.0);
-    for (int i = 0; i < 3; i++)
+    [loop] for (int i = 0; i < 3; i++)
     {
         float x = -22.0 + i * 24.0;
         float2 gun = q - float2(x, -10.0 + i);
@@ -753,7 +753,7 @@ float4 galaxyAct(float2 p, float2 res, float t)
 float4 auroraAct(float2 p, float2 res, float t)
 {
     float3 col = float3(0, 0, 0);
-    for (int i = 0; i < 3; i++)
+    [loop] for (int i = 0; i < 3; i++)
     {
         float y0 = res.y * (0.16 + 0.09 * i) + sin(p.x * 0.008 + time * 0.6 + i * 2.1) * 32.0
                  + sin(p.x * 0.021 - time * 0.9 + i) * 13.0;
@@ -811,7 +811,7 @@ float4 battle(float2 p, float2 res)
     float unit = clamp(res.x / 1400.0, 0.55, 1.0);
 
     // Ships.
-    for (int i = 0; i < 6; i++)
+    [loop] for (int i = 0; i < 6; i++)
     {
         float2 at = battlePos(i, res, t);
         float dead = t - deathTime(i);
@@ -839,7 +839,7 @@ float4 battle(float2 p, float2 res)
     }
 
     // Laser fire.
-    for (int j = 0; j < 22; j++)
+    [loop] for (int j = 0; j < 22; j++)
     {
         float every = 1.0 + 0.04 * ((uint)j % 7u);
         float clock = t - 3.5 - j * 0.137;
@@ -876,7 +876,7 @@ float4 battle(float2 p, float2 res)
     }
 
     // Missiles curving in with smoke trails.
-    for (int m = 0; m < 6; m++)
+    [loop] for (int m = 0; m < 6; m++)
     {
         float born = 6.0 + m * 2.9;
         float age = (t - born) / 2.2;
@@ -889,7 +889,7 @@ float4 battle(float2 p, float2 res)
         float2 ctrl = (a + b) * 0.5 + float2(0.0, ((int)((uint)m % 3u) - 1) * 0.28 * res.y - 40.0);
         if (age < 1.0)
         {
-            for (int k = 0; k < 12; k++)
+            [loop] for (int k = 0; k < 12; k++)
             {
                 float u = age - k * 0.022;
                 if (u < 0.0)
@@ -907,13 +907,13 @@ float4 battle(float2 p, float2 res)
     }
 
     // Ships going up in flames.
-    for (int n = 0; n < 6; n++)
+    [loop] for (int n = 0; n < 6; n++)
     {
         float dead = t - deathTime(n);
         if (dead < -0.6 || dead > 2.6)
             continue;
         float2 at = battlePos(n, res, t);
-        for (int e = 0; e < 4; e++)
+        [loop] for (int e = 0; e < 4; e++)
         {
             float2 off = (hash2(float2(n + 2.0, e + 5.0)) - 0.5) * float2(80.0, 30.0) * unit;
             c = blast(c, p - at - off, (dead + 0.6 - e * 0.2) / 0.8, 22.0 * unit);
@@ -946,7 +946,7 @@ float4 fleet(float2 p, float2 res)
     float4 c = float4(0, 0, 0, 0);
     if (scene == 20)
         return c;
-    for (int i = 0; i < 3; i++)
+    [loop] for (int i = 0; i < 3; i++)
     {
         float cycle = 60.0;
         float clock = time + i * 20.0;
@@ -1003,7 +1003,7 @@ float4 nebula(float2 p, float2 res)
     float2 q = p / res.y * 3.2 + float2(time * 0.010, 0.0);
     float2 r = q + noise(q * 1.3 + 3.0) * 0.9;
     float n = 0.0, amp = 0.5;
-    for (int i = 0; i < 4; i++)
+    [loop] for (int i = 0; i < 4; i++)
     {
         n += noise(r) * amp;
         r = float2(1.6 * r.x + 1.2 * r.y, -1.2 * r.x + 1.6 * r.y) + float2(5.3, 1.7);

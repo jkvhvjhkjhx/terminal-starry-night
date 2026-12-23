@@ -3,6 +3,14 @@
 Một pixel shader biến nền **Windows Terminal** thành cả một vũ trụ chuyển động, chữ vẫn đọc được.
 *An animated space scene behind your Windows Terminal text.*
 
+![Đại chiến không gian](media/battle.gif)
+
+![Hố đen nuốt sao Hỏa](media/blackhole.gif)
+
+> ⏳ **Lần mở tab đầu tiên nền sẽ trống khoảng 1 phút** (trên card tích hợp AMD Vega 3) vì Terminal
+> biên dịch shader, và tab mới nào cũng phải chờ như vậy. Máy mạnh hơn có thể nhanh hơn (chưa đo).
+> *A new tab stays blank while Terminal compiles the shader: about a minute on an integrated Vega 3.*
+
 ## Có gì trong đó
 
 - Sao lấp lánh, tinh vân mây bụi, sao chổi
